@@ -244,6 +244,45 @@ section { padding-block: 90px 80px; }
   background: var(--rule); vertical-align: middle; margin: 0 14px;
 }
 
+/* Webinars */
+.webinar-intro { max-width: 680px; margin: 0 auto 40px; text-align: center; }
+.player {
+  position: relative; max-width: 820px; margin: 0 auto; aspect-ratio: 16 / 9;
+  background: #14191A; overflow: hidden; scroll-margin-top: 24px;
+}
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-poster { display: block; width: 100%; height: 100%; }
+.player-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.player-poster svg { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; }
+.player-poster circle { fill: #1E514B; }
+.player-poster path { fill: #FFFFFF; }
+.player-poster:hover circle { fill: #2B766D; }
+.player-caption { max-width: 820px; margin: 16px auto 56px; font-size: 16px; line-height: 1.6; }
+.player-caption b { font-weight: 600; margin-right: 8px; }
+.talks {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px;
+  list-style: none; margin: 0; padding: 0;
+}
+.talk { display: block; color: var(--fg); text-decoration: none; }
+.talk-img { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 14px; background: var(--rule); }
+.talk-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.talk-len {
+  position: absolute; right: 8px; bottom: 8px; padding: 4px 6px;
+  background: rgba(20, 25, 26, 0.85); color: #FFFFFF;
+  font: 500 12px/1 "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+.talk-name { display: block; font-weight: 600; line-height: 1.4; }
+.talk:hover .talk-name { color: var(--accent); }
+.talk-title { display: block; font-size: 15px; line-height: 1.5; margin-top: 4px; }
+.talk-meta { display: block; font: 400 13px/1.5 "Inter", system-ui, sans-serif; color: var(--muted); margin-top: 6px; }
+.talks-more { margin-top: 48px; }
+.talks-more summary {
+  width: fit-content; margin: 0 auto; padding: 12px 4px; cursor: pointer;
+  font: 500 14px/1 "Inter", system-ui, sans-serif; color: var(--accent);
+}
+.talks-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.talks-more .talks { margin-top: 32px; }
+
 /* Teaching */
 .teaching { max-width: 680px; margin: 0 auto; }
 .teaching p {
@@ -336,6 +375,7 @@ td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .about-text p { text-align: left; }
   .tiles { grid-template-columns: 1fr; gap: 48px; }
   .arms { grid-template-columns: 1fr; gap: 44px; }
+  .talks { grid-template-columns: minmax(0, 1fr); }
   .nav { gap: 14px; }
   .nav-links { gap: 16px; justify-content: center; width: 100%; }
   .service-list li { flex-direction: column; gap: 4px; }
@@ -363,6 +403,7 @@ td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
+      <a href="#webinars">Webinars</a>
       <a href="#teaching">Teaching</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </nav>
@@ -483,6 +524,114 @@ td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     </ol>
   </section>
 
+  <section id="webinars">
+    <div class="section-head">
+      <h2 class="section-title">Sensorimotor Control Downunder</h2>
+      <p class="section-sub">Webinar series</p>
+    </div>
+    <p class="webinar-intro">I convene Sensorimotor Control Downunder, an online series in which Australian and international researchers present their work on how we learn and control movement. Recordings are free to watch here or on <a href="https://www.youtube.com/@sensorimotorcontroldownunder">YouTube</a>.</p>
+
+    <!-- Main player: shows the newest talk. To change it, edit the video ID (3 places) and the caption. -->
+    <div class="player" id="player">
+      <a class="player-poster" href="https://www.youtube.com/watch?v=c7WgcAjaYZY" data-video="c7WgcAjaYZY" aria-label="Play: Sophie Thong, Motor sequence learning: cross-domain interactions">
+        <img src="https://i.ytimg.com/vi/c7WgcAjaYZY/hqdefault.jpg" alt="">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"></circle><path d="M26 20 L46 32 L26 44 Z"></path></svg>
+      </a>
+    </div>
+    <p class="player-caption" id="player-caption" aria-live="polite"><b>Sophie Thong</b> Motor sequence learning: cross-domain interactions</p>
+
+    <!-- To add a talk: copy one <li> block to the top of this list, then change the video ID (3 places), name, title and date. -->
+    <ul class="talks">
+        <li><a class="talk" href="https://www.youtube.com/watch?v=c7WgcAjaYZY" data-video="c7WgcAjaYZY">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/c7WgcAjaYZY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:05:32</span></span>
+          <span class="talk-name">Sophie Thong</span>
+          <span class="talk-title">Motor sequence learning: cross-domain interactions</span>
+          <span class="talk-meta">Nov 2026</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=Clv37VJrS38" data-video="Clv37VJrS38">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/Clv37VJrS38/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:00:29</span></span>
+          <span class="talk-name">Aaron McInnes</span>
+          <span class="talk-meta">Feb 2026</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=0LNbeTheKYI" data-video="0LNbeTheKYI">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/0LNbeTheKYI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">49:23</span></span>
+          <span class="talk-name">Jonathan Shemmell</span>
+          <span class="talk-title">Multiple descending pathways shape human motor responses to transcranial magnetic stimulation</span>
+          <span class="talk-meta">University of Wollongong · Feb 2026</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=xIDPmW-qapI" data-video="xIDPmW-qapI">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/xIDPmW-qapI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:10:16</span></span>
+          <span class="talk-name">Zhaoran Zhang</span>
+          <span class="talk-title">Perceptual error in sensorimotor adaptation, and sensorimotor control in microgravity</span>
+          <span class="talk-meta">Shenzhen University · Jan 2026</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=Zbyq9FSTR3A" data-video="Zbyq9FSTR3A">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/Zbyq9FSTR3A/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:01:29</span></span>
+          <span class="talk-name">Atsushi Yokoi</span>
+          <span class="talk-title">Autonomic responses to proprioceptive and visual errors in single-trial reach adaptation</span>
+          <span class="talk-meta">CiNet, Japan · Nov 2025</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=fv0Sko2a6sQ" data-video="fv0Sko2a6sQ">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/fv0Sko2a6sQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:04:49</span></span>
+          <span class="talk-name">Yue Du</span>
+          <span class="talk-meta">Texas A&amp;M University · Oct 2025</span>
+        </a></li>
+    </ul>
+    <details class="talks-more">
+      <summary>Earlier talks</summary>
+      <ul class="talks">
+        <li><a class="talk" href="https://www.youtube.com/watch?v=_2ijxKuK9I4" data-video="_2ijxKuK9I4">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/_2ijxKuK9I4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:20:42</span></span>
+          <span class="talk-name">Jonathan Tsay</span>
+          <span class="talk-title">Behavioral, neuropsychological and computational perspectives on sensorimotor learning</span>
+          <span class="talk-meta">Carnegie Mellon University · Jul 2025</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=mRjF_QasHvE" data-video="mRjF_QasHvE">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/mRjF_QasHvE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">57:41</span></span>
+          <span class="talk-name">Hak Fujiyama</span>
+          <span class="talk-title">Investigating the impact of non-invasive brain stimulation across multiple studies</span>
+          <span class="talk-meta">Jun 2025</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=FlXEjtcxjpk" data-video="FlXEjtcxjpk">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/FlXEjtcxjpk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:03:46</span></span>
+          <span class="talk-name">Takuji Hayashi</span>
+          <span class="talk-title">Shifts in neural tuning systematically alter sensorimotor learning ability</span>
+          <span class="talk-meta">Feb 2025</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=NqAC-7fXB2c" data-video="NqAC-7fXB2c">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/NqAC-7fXB2c/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:18:25</span></span>
+          <span class="talk-name">Joshua Cashaback</span>
+          <span class="talk-title">Movements reflect decision deliberation</span>
+          <span class="talk-meta">Nov 2024</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=INvun235gzw" data-video="INvun235gzw">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/INvun235gzw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">55:02</span></span>
+          <span class="talk-name">Jarrad Lum</span>
+          <span class="talk-title">Top-down and bottom-up oscillatory dynamics regulate implicit visuomotor sequence learning</span>
+          <span class="talk-meta">Deakin University · Oct 2024</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=fclVJ7ekw7Y" data-video="fclVJ7ekw7Y">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/fclVJ7ekw7Y/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">50:54</span></span>
+          <span class="talk-name">Simon Weber</span>
+          <span class="talk-title">Response inhibition</span>
+          <span class="talk-meta">University of Tasmania · Jul 2024</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=1yRz4I0PXx0" data-video="1yRz4I0PXx0">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/1yRz4I0PXx0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">55:42</span></span>
+          <span class="talk-name">Kym Wansborough</span>
+          <span class="talk-title">Effect of tACS on sensorimotor beta power and functional connectivity</span>
+          <span class="talk-meta">Jun 2024</span>
+        </a></li>
+        <li><a class="talk" href="https://www.youtube.com/watch?v=OZ9T_yPNPlE" data-video="OZ9T_yPNPlE">
+          <span class="talk-img"><img src="https://i.ytimg.com/vi/OZ9T_yPNPlE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="talk-len">1:04:35</span></span>
+          <span class="talk-name">Alkis Hadjiosif</span>
+          <span class="talk-title">Cerebellar damage impairs long-term but not short-term sensorimotor memory</span>
+          <span class="talk-meta">Harvard University · Apr 2024</span>
+        </a></li>
+      </ul>
+    </details>
+  </section>
+
   <section id="teaching">
     <div class="section-head">
       <h2 class="section-title">Teaching</h2>
@@ -550,7 +699,7 @@ td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       <h2 class="section-title">Service</h2>
     </div>
     <ul class="service-list">
-      <li><span class="yr">Ongoing</span><span class="row-body"><b>Convenor</b>, Sensorimotor Control Downunder webinar series.</span></li>
+      <li><span class="yr">Ongoing</span><span class="row-body"><b>Convenor</b>, <a href="#webinars">Sensorimotor Control Downunder</a> webinar series.</span></li>
       <li><span class="yr">Ongoing</span><span class="row-body"><b>Webinar lead</b>, Australasian Brain Stimulation Society.</span></li>
       <li><span class="yr">2017&ndash;19</span><span class="row-body"><b>Convenor</b>, Early Career Academics group, UQ School of Human Movement &amp; Nutrition Sciences.</span></li>
       <li><span class="yr">2017</span><span class="row-body">Contributor, UQ Science in Australia Gender Equity (SAGE) self-assessment team.</span></li>
@@ -582,3 +731,29 @@ td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     <a href="#top">Back to top &uarr;</a>
   </div>
 </footer>
+<script>
+// Play webinar talks in the page. Without JavaScript the links open on YouTube.
+document.querySelectorAll('[data-video]').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var player = document.getElementById('player');
+    var name = link.querySelector('.talk-name');
+    var title = link.querySelector('.talk-title');
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.video + '?autoplay=1&rel=0';
+    frame.title = 'Webinar recording' + (name ? ': ' + name.textContent : '');
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.replaceChildren(frame);
+    if (name) {
+      var b = document.createElement('b');
+      b.textContent = name.textContent;
+      document.getElementById('player-caption').replaceChildren(b, ' ' + (title ? title.textContent : ''));
+      player.scrollIntoView({ block: 'start' });
+    }
+    frame.focus();
+  });
+});
+</script>
